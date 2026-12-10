@@ -5,7 +5,7 @@ data = open('/input/' + d, 'rb').read().split()
 it = iter(map(int, data))
 n = next(it)
 next(it)
-keys = [(w << 32) | (u << 16) | v for u, v, w in batched(it, 3)]
+keys = [(w << 32) | (u << 16) | v for u, v, w in batched(it, 3) if u != v]
 keys.sort()
 par = list(range(n))
 sz = [1] * n
